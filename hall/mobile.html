@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#070c18">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<title>Qyaya Bingo · Mobile Cashier</title>
+<link rel="stylesheet" href="css/mobile.css?v=v1.8">
+</head>
+<body>
+<div class="m-app">
+  <header class="m-head">
+    <div class="m-brand"><span class="m-mark">Q</span><div><b>QYAYA CASHIER</b><small id="mStatus">Connecting…</small></div></div>
+    <button class="m-shuf-btn" id="mShuffleBtn" type="button">🔀 Shuffle</button>
+  </header>
+
+  <section class="m-stats">
+    <div class="m-stat"><span>SOLD</span><b class="mono" id="mSold">0</b></div>
+    <div class="m-stat"><span>COLLECTED</span><b class="mono" id="mCash" style="color:#6ee7b7">0 ETB</b></div>
+    <div class="m-stat"><span>PRIZE</span><b class="mono" id="mPrize" style="color:#eab308">0 ETB</b></div>
+  </section>
+
+  <section class="m-tools">
+    <input id="mSearchIn" type="number" min="1" max="100" placeholder="Jump to # (1–100)" inputmode="numeric">
+    <button class="m-btn" id="mJumpBtn" type="button">Sell #</button>
+  </section>
+
+  <section class="m-grid" id="mGrid"></section>
+
+  <section class="m-player-bar">
+    <select id="mCardSel"></select>
+    <input id="mNameIn" type="text" placeholder="Customer name (optional)" maxlength="24">
+    <button class="m-btn m-btn-gold" id="mAssignBtn" type="button">Save</button>
+  </section>
+</div>
+<div class="m-toast" id="mToast"></div>
+<script src="js/mobile.js?v=v1.8"></script>
+</body>
+</html>

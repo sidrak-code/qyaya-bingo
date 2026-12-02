@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-theme="royal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Qyaya Bingo · TV Display</title>
+<link rel="stylesheet" href="css/tv.css?v=v1.8">
+</head>
+<body>
+<div id="tvApp">
+  <header class="tv-head">
+    <div class="tv-brand">
+      <span class="tv-mark">Q</span>
+      <div>
+        <b>QYAYA BINGO</b>
+        <small id="tvStatusPill">LIVE HALL DISPLAY</small>
+      </div>
+    </div>
+    <div class="tv-meta">
+      <span class="tv-pill" id="tvZegPill">1 ZEG</span>
+      <span class="tv-prize-chip"><small>WINNER TAKES</small><b class="mono" id="tvTopPrize">0.00 ETB</b></span>
+      <button class="tv-fs-btn" id="tvFsBtn" type="button" title="Toggle Fullscreen">⛶ Fullscreen</button>
+    </div>
+  </header>
+
+  <main class="tv-main">
+    <!-- HALL LOBBY VIEW (before round starts) -->
+    <section class="tv-view is-on" id="tvHallView">
+      <div class="tv-hall-grid">
+        <div class="tv-hero-card">
+          <div class="tv-kicker">NEXT ROUND PRIZE POOL</div>
+          <div class="tv-hero-prize mono" id="tvHallPrize">0.00 ETB</div>
+          <div class="tv-hero-stats">
+            <div><span>PRICE / CARD</span><b class="mono" id="tvHallBuyin">20.00 ETB</b></div>
+            <div><span>CARDS SOLD</span><b class="mono" id="tvHallSold">0</b></div>
+            <div><span>REQUIRED</span><b class="mono" id="tvHallZeg">1 ZEG</b></div>
+          </div>
+          <div class="tv-pat-section">
+            <div class="tv-kicker" style="margin-bottom:10px">WINNING PATTERNS (<span id="tvMatchMode">MATCH ANY</span>)</div>
+            <div class="tv-pat-list" id="tvPatList"></div>
+          </div>
+          <div class="tv-waiting-banner">
+            <span class="tv-pulse-dot"></span>
+            <span>Waiting for caller to start the round…</span>
+          </div>
+        </div>
+
+        <div class="tv-cards-panel">
+          <div class="tv-cards-head">
+            <span>CARTELAS IN PLAY (1–100)</span>
+            <span class="mono" id="tvCardsCount">0 / 100</span>
+          </div>
+          <div class="tv-card-grid" id="tvCardGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE GAME VIEW (during & after round) -->
+    <section class="tv-view" id="tvGameView">
+      <div class="tv-arena">
+        <div class="tv-stage">
+          <div class="tv-stage-top">
+            <span class="tv-pill" id="tvGameZeg">1 ZEG</span>
+            <div class="tv-stage-stats">
+              <div><span>CALLED</span><b class="mono" id="tvCalledCount">0/75</b></div>
+              <div><span>CARDS</span><b class="mono" id="tvGameCards">0</b></div>
+              <div><span>PRIZE</span><b class="mono" style="color:var(--gold)" id="tvGamePrize">0.00 ETB</b></div>
+            </div>
+          </div>
+          <div class="tv-jp-banner" id="tvJackpotBanner"></div>
+
+          <div class="tv-ball-zone">
+            <div class="tv-halo" id="tvHalo"></div>
+            <div class="tv-ring" id="tvRing"></div>
+            <div class="tv-big-ball ball-idle" id="tvBigBall">
+              <div class="tv-medallion">
+                <span class="tv-ltr" id="tvBallLtr">Q</span>
+                <span class="tv-digits mono" id="tvBallNum">–</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tv-recent-wrap">
+            <div class="tv-recent-label">RECENT BALLS</div>
+            <div class="tv-recent" id="tvRecentTray"></div>
+          </div>
+
+          <div class="tv-verdict" id="tvVerdict">
+            <div class="tv-confetti" id="tvConfetti"></div>
+            <div class="tv-jp-win" id="tvWinJackpot" style="display:none">🏆 JACKPOT WINNER! +200.00 ETB BONUS</div>
+            <div class="tv-win-badge">✦ GOOD BINGO! ✦</div>
+            <div class="tv-win-title" id="tvWinTitle">Card #0</div>
+            <div class="tv-win-sub" id="tvWinSub"></div>
+            <div class="tv-win-card" id="tvWinCard"></div>
+          </div>
+        </div>
+
+        <aside class="tv-board-wrap">
+          <div class="tv-board-75" id="tvBoard75"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="js/tv.js?v=v1.8"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "Qyaya Bingo Cashier",
+  "short_name": "Qyaya Cash",
+  "start_url": "/mobile.html",
+  "display": "standalone",
+  "background_color": "#070c18",
+  "theme_color": "#eab308"
+}

@@ -1,0 +1,33 @@
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#070c18;color:#f8fafc;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.m-app{min-height:100vh;display:flex;flex-direction:column;gap:10px;padding:12px;max-width:600px;margin:0 auto}
+.m-head{display:flex;align-items:center;justify-content:space-between;background:#0f172a;border:1px solid #1f2f4d;border-radius:14px;padding:10px 12px}
+.m-brand{display:flex;align-items:center;gap:10px}
+.m-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#fde047,#ca8a04);color:#090d16;font-weight:900;font-size:18px;display:grid;place-items:center}
+.m-brand b{display:block;font-size:14px;letter-spacing:.04em}
+.m-brand small{font-size:11px;color:#22d3ee;font-weight:700}
+.m-shuf-btn{background:linear-gradient(135deg,#fde047,#eab308);color:#090d16;border:0;border-radius:10px;padding:8px 13px;font-weight:800;font-size:13px}
+.m-shuf-btn:disabled{opacity:.4}
+
+.m-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.m-stat{background:#0f172a;border:1px solid #1f2f4d;border-radius:12px;padding:10px;text-align:center}
+.m-stat span{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;color:#94a3b8}
+.m-stat b{font-size:16px;font-weight:900}
+
+.m-tools,.m-player-bar{display:flex;gap:8px}
+input,select{flex:1;background:#0f172a;border:1px solid #1f2f4d;border-radius:10px;padding:10px 12px;color:#f8fafc;font-size:15px}
+.m-btn{background:#2563eb;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:800;font-size:14px}
+.m-btn-gold{background:#eab308;color:#090d16}
+
+.m-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;flex:1}
+.m-cbtn{padding:13px 0;border-radius:11px;border:1px solid #1f2f4d;background:#0f172a;color:#94a3b8;font-weight:800;font-size:16px;transition:transform .1s,background .15s}
+.m-cbtn:active{transform:scale(.94)}
+.m-cbtn.is-sold{background:linear-gradient(180deg,rgba(234,179,8,.3),rgba(234,179,8,.14));border-color:#eab308;color:#fef08a;box-shadow:0 0 12px rgba(234,179,8,.22)}
+.m-cbtn:disabled{opacity:.45}
+.m-grid.is-shuffling .m-cbtn{animation:mShake .18s infinite alternate}
+.m-cbtn.is-shuf{background:rgba(34,211,238,.38)!important;border-color:#22d3ee!important;color:#fff!important;transform:scale(1.08)}
+@keyframes mShake{0%{transform:translate(-2px,1px) rotate(-4deg)}100%{transform:translate(2px,-1px) rotate(4deg)}}
+
+.m-toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#0f172a;border:1px solid #eab308;color:#fef08a;padding:9px 16px;border-radius:10px;font-weight:700;font-size:13px;display:none;z-index:50}
+.m-toast.show{display:block}

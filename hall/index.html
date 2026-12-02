@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en" data-theme="royal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Qyaya Bingo · Hall Console (v1.8)</title>
+<link rel="stylesheet" href="css/app.css?v=v1.8">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark">Q</span>
+      <span class="brand-txt"><b>QYAYA BINGO</b><small>Hall console · Offline</small></span>
+    </div>
+    <nav class="tabs">
+      <button class="tab is-on" data-view="hall" data-i18n="tab_hall">Hall</button>
+      <button class="tab" data-view="game" data-i18n="tab_game">Game</button>
+      <button class="tab" data-view="money" data-i18n="tab_money">Money</button>
+      <button class="tab" data-view="voice" data-i18n="tab_voice">Voice</button>
+    </nav>
+    <div class="tools">
+      <button class="chip" id="muteBtn" title="Mute / Unmute audio">🔊 Sound</button>
+      <button class="chip" id="scaleDownBtn" title="Decrease UI size">A−</button>
+      <button class="chip" id="scaleUpBtn" title="Increase UI size">A+</button>
+      <button class="chip" id="uiStyleBtn" title="Switch UI style">UI: Classic</button>
+      <button class="chip" id="themeBtn" data-i18n="btn_theme">Theme</button>
+      <button class="chip" id="langBtn">EN</button>
+      <button class="chip chip-gold" id="tvBtn" data-i18n="btn_tv">TV mode</button>
+      <button class="chip chip-gold" id="tvLinkBtn" title="Open dedicated TV display link" data-i18n="btn_tv_link">TV link</button>
+      <button class="chip chip-gold" id="mobileLinkBtn" title="Open Android mobile cashier link">📱 Mobile</button>
+      <span class="build-chip mono" id="buildChip">v1.8</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="view is-on" id="view-hall">
+      <div class="hall">
+        <div class="panel">
+          <div class="panel-head"><h2 class="panel-title">New game</h2></div>
+          <div class="field">
+            <div class="pat-head">
+              <label style="margin:0">WINNING PATTERN</label>
+              <button class="pat-custom-link" id="openCustomBtn">Build custom...</button>
+            </div>
+            <div class="pat-grid" id="patGrid"></div>
+            <div class="active-pills" id="activePills"></div>
+            <div class="zeg-box">
+              <div class="zeg-head">
+                <span>Lines / Patterns Required to Win</span>
+                <span class="mono" id="zegAvail" style="color:#67e8f9">13 available</span>
+              </div>
+              <div class="zeg-row">
+                <button class="zeg-btn is-on" data-zeg="1">1 Zeg</button>
+                <button class="zeg-btn" data-zeg="2">2 Zeg</button>
+                <button class="zeg-btn" data-zeg="3">3 Zeg</button>
+                <button class="zeg-btn" data-zeg="4">4+ Zeg</button>
+                <div class="zeg-step">
+                  <button id="zegMinus" type="button">−</button>
+                  <span class="mono" id="zegVal">1 Zeg</span>
+                  <button id="zegPlus" type="button">+</button>
+                </div>
+              </div>
+            </div>
+            <div class="mode-row">
+              <button class="mode-btn is-on" id="modeAny">Match ANY selected</button>
+              <button class="mode-btn" id="modeAll">Match ALL selected</button>
+            </div>
+            <p class="hint">Tap to combine patterns. Player wins when completed distinct lines/patterns reach the selected Zeg count.</p>
+          </div>
+          <div class="field two">
+            <div><label>Price per card (ETB)</label><input id="buyinInput" type="number" min="0" step="5" value="20"></div>
+            <div><label>Automatic calling</label><select id="autoSel"><option value="0">Manual</option><option value="3000">3 s</option><option value="4000" selected>4 s</option><option value="5000">5 s</option><option value="8000">8 s</option></select></div>
+          </div>
+          <div class="field">
+            <label>House cut</label>
+            <div class="cut-opts" id="cutOpts"></div>
+            <p class="hint" id="cutNote"></p>
+          </div>
+          <div class="pot">
+            <div class="pot-row"><span>Total pot</span><span class="mono" id="potVal">0.00 ETB</span></div>
+            <div class="pot-row"><span>House cut</span><span class="mono" id="cutVal">0.00 ETB</span></div>
+            <div class="pot-row big"><span>Winner takes</span><span class="mono" id="prizeVal">0.00 ETB</span></div>
+            <div class="hint"><b id="soldCount">0</b> cards sold</div>
+          </div>
+          <button class="btn primary wide" id="btnStart">Start game</button>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Cartelas in play (1–100)</h2>
+              <div style="display:flex;gap:6px">
+                <button class="chip chip-gold" id="btnShuffle">🔀 Shuffle</button>
+                <button class="chip" id="btnRandom">Random 15</button>
+                <button class="chip" id="btnAll">All 100</button>
+                <button class="chip" id="btnClear">Clear</button>
+              </div>
+            </div>
+            <div class="card-grid" id="cardGrid"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2 class="panel-title">Players</h2></div>
+            <div class="players-row">
+              <input id="playerNameIn" type="text" placeholder="Player name" maxlength="24">
+              <select id="playerCardSel" style="max-width:130px"></select>
+              <button class="btn primary small" id="playerAddBtn">Add</button>
+            </div>
+            <div class="player-list" id="playerList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-game">
+      <div class="arena">
+        <div class="stage">
+          <div class="stage-top">
+            <span class="cyan-pill" id="gZegPill">BLACK STAGE · 1 ZEG</span>
+            <div class="stats">
+              <div class="stat"><span class="k">Called</span><span class="v mono" id="gCalled">0/75</span></div>
+              <div class="stat"><span class="k">Prize</span><span class="v mono" style="color:var(--gold)" id="gPrize">0.00 ETB</span></div>
+              <div class="stat"><span class="k">Cards</span><span class="v mono" id="gCards">0</span></div>
+            </div>
+          </div>
+          <div class="jp-stage-banner" id="jpStageBanner"></div>
+          <div class="ball-zone">
+            <div class="ball-halo" id="ballHalo"></div>
+            <div class="big-ball ball-idle" id="bigBall">
+              <div class="medallion">
+                <span class="ltr" id="ballLtr">Q</span>
+                <span class="digits mono" id="ballNum">–</span>
+              </div>
+            </div>
+          </div>
+          <div class="recent" id="recentTray"></div>
+          <div class="controls">
+            <button class="btn primary" id="btnCall">▶ Call ball</button>
+            <button class="btn" id="btnAuto">⟳ Auto</button>
+            <button class="btn" id="btnPause">❚❚ Pause</button>
+            <button class="btn" id="btnUndo">↩ Undo</button>
+            <button class="btn danger" id="btnStop">■ Stop</button>
+            <button class="btn gold" id="btnBingo">✦ BINGO!</button>
+            <button class="btn small" id="btnRemove">Remove cartela</button>
+            <button class="btn small" id="btnNewGame">New game</button>
+          </div>
+          <div class="verdict-overlay" id="verdictOverlay">
+            <div class="jp-win-pill" id="vJackpotBadge" style="display:none">🏆 JACKPOT WINNER! +200.00 ETB BONUS</div>
+            <div style="color:var(--gold);font-size:28px;font-weight:900;letter-spacing:.04em" id="vTitle">GOOD BINGO!</div>
+            <div class="hint" style="color:#e2e8f0;font-size:14px;margin-top:4px" id="vSub"></div>
+            <div class="v-card" id="vCard"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px">
+              <button class="btn green" id="verdictCheerBtn">Replay Good Bingo Cheer</button>
+              <button class="btn gold" id="verdictNewBtn">New game &amp; Save profit</button>
+              <button class="btn" id="verdictCloseBtn">Close</button>
+            </div>
+          </div>
+        </div>
+        <aside class="board-wrap">
+          <div class="board-switcher">
+            <div class="bs-group">
+              <button class="chip" id="layoutPrev" type="button" title="Previous layout">◀</button>
+              <span class="mono bs-label" id="layoutLabel">Classic Columns</span>
+              <button class="chip" id="layoutNext" type="button" title="Next layout">▶</button>
+            </div>
+            <div class="bs-group">
+              <button class="chip" id="sizePrev" type="button" title="Smaller numbers">◀</button>
+              <span class="mono bs-label" id="sizeLabel">Size: Normal</span>
+              <button class="chip" id="sizeNext" type="button" title="Larger numbers">▶</button>
+            </div>
+          </div>
+          <div class="board-75" id="board75"></div>
+          <div class="side-meta">
+            <div class="hint" id="gCutLock"></div>
+            <div class="hint" style="text-align:right">Click <b>New game</b> after a win to add profit to ledger.</div>
+          </div>
+        </aside>
+      </div>
+      <div class="tv-bar">
+        <button class="btn primary small" id="tvCall">▶ Call</button>
+        <button class="btn gold small" id="tvBingo">✦ BINGO!</button>
+        <button class="btn small" id="tvExit">✕ Exit TV</button>
+      </div>
+    </section>
+
+    <section class="view" id="view-money">
+      <div id="integrityBanner" class="banner-ok"></div>
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">Profit Ledger &amp; Reports</h2>
+          <p class="hint">Profits commit only when you click New Game after a verified win.</p>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="mode-btn is-on" data-range="today">Today</button>
+          <button class="mode-btn" data-range="week">This week</button>
+          <button class="mode-btn" data-range="month">This month</button>
+          <button class="mode-btn" data-range="all">All time</button>
+          <button class="btn small green" id="csvBtn">Export CSV</button>
+          <button class="btn small" id="backupBtn">Backup JSON</button>
+        </div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="k">Taken</div><div class="v mono" id="mTaken">0.00 ETB</div></div>
+        <div class="kpi"><div class="k">Paid out</div><div class="v mono" id="mPaid">0.00 ETB</div></div>
+        <div class="kpi"><div class="k">House gained</div><div class="v mono" style="color:var(--green)" id="mHouse">0.00 ETB</div></div>
+        <div class="kpi"><div class="k">Games / Cartelas</div><div class="v mono" id="mGames">0 / 0</div></div>
+      </div>
+      <div class="panel" style="margin-bottom:14px">
+        <h3 class="panel-title">Daily House Profit Report (ETB)</h3>
+        <div class="bars" id="dailyBars"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h3 class="panel-title">Game Records (Append-Only)</h3>
+          <input id="moneySearch" type="text" placeholder="Search winner, pattern, round..." style="max-width:260px">
+        </div>
+        <div style="overflow:auto">
+          <table>
+            <thead><tr><th>#</th><th>Date</th><th>Cards</th><th>Cut</th><th class="num">Taken</th><th class="num">Paid Out</th><th class="num">House Profit</th><th>Winner</th><th>Action</th></tr></thead>
+            <tbody id="ledgerBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-voice">
+      <div class="voice-layout">
+        <div class="rec-card">
+          <h3>Record selected</h3>
+          <div class="rec-sel" id="recSelectedLabel">win.mp3 — Good Bingo! Celebration</div>
+          <div class="rec-prompt" id="recPrompt"></div>
+          <label class="rec-autonext"><input id="vAutoNext" type="checkbox"> <span>Auto-advance to next slot after Stop</span></label>
+          <div class="rec-btns">
+            <button class="rec-btn-go" id="vRecBtn" type="button">Record</button>
+            <button class="rec-btn-plain" id="vStopBtn" type="button" disabled>Stop</button>
+            <button class="rec-btn-plain" id="vPlayBtn" type="button" disabled>Play</button>
+            <button class="rec-btn-plain" id="vUploadBtn" type="button" style="border-color:var(--gold);color:#fef08a">Upload</button>
+            <input id="vSingleIn" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.webm,.aac,.flac,.opus,.mp4,.3gp,.amr" style="display:none">
+            <button class="rec-btn-del" id="vDelBtn" type="button" disabled>Delete</button>
+          </div>
+          <div style="margin-bottom:12px">
+            <div style="font-size:12px;color:#94b8ac;font-weight:600">Bulk upload (1.mp3 ... 75.mp3, win.mp3, lose.mp3)</div>
+            <div class="file-box"><input id="vBulkIn" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.webm,.aac,.flac,.opus,.mp4,.3gp,.amr" multiple></div>
+          </div>
+          <div style="display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:end">
+            <button class="rec-btn-plain" id="vExportBtn" type="button" style="height:40px">Export voice pack</button>
+            <div>
+              <div style="font-size:12px;color:#94b8ac;font-weight:600">Import voice pack (.json)</div>
+              <div class="file-box" style="padding:6px 8px"><input id="vImportIn" type="file" accept=".json,application/json"></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid #164e3e">
+            <button class="btn gold small" id="testCheerBtn" type="button">Test Good Bingo!</button>
+            <button class="btn danger small" id="testLoseBtn" type="button">Test Not a Winner</button>
+          </div>
+          <div class="hint" id="voiceSavedCount" style="margin-top:8px">0 custom clips saved offline</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Select a Clip Slot to Record or Preview</h2>
+            <span class="hint" style="margin:0">Green = Custom audio saved</span>
+          </div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:6px">Event Sounds</div>
+          <div class="ev-slots" id="evSlots"></div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:4px">Bingo Numbers (1–75)</div>
+          <div class="slot-grid" id="numSlots"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="claimModal"><div class="modal-box">
+  <div class="modal-head"><h3>Check a claim</h3><button class="chip" data-close="claimModal">✕</button></div>
+  <div style="display:flex;gap:8px;margin-bottom:10px"><input id="claimIn" type="number" min="1" max="100" placeholder="Cartela #"><button class="btn primary" id="claimGoBtn">Check</button></div>
+  <div id="claimErr" style="color:#fda4af;font-size:12px;font-weight:700;margin-bottom:8px"></div>
+  <div class="hint" style="margin-bottom:8px">Cards complete right now:</div>
+  <div id="quickWinners" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+</div></div>
+
+<div class="modal" id="customModal"><div class="modal-box">
+  <div class="modal-head"><h3>Build Custom Winning Pattern</h3><button class="chip" data-close="customModal">✕</button></div>
+  <input id="customNameIn" type="text" placeholder="Pattern name (e.g. Diamond, Lucky Z)">
+  <div class="custom-matrix" id="customMatrix"></div>
+  <div style="display:flex;justify-content:flex-end;gap:8px">
+    <button class="btn" data-close="customModal">Cancel</button>
+    <button class="btn gold" id="saveCustomBtn">Save pattern</button>
+  </div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+<script src="js/app.js?v=v1.8"></script>
+</body>
+</html>

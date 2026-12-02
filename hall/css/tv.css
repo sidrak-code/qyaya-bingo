@@ -1,0 +1,165 @@
+/* Qyaya Bingo TV Display — Big-Screen Hall & Game Theater */
+:root,[data-theme="royal"]{--bg:#050811;--surface:#0c1324;--surface2:#131f38;--border:#1e2f4f;--text:#f8fafc;--muted:#94a3b8;--gold:#eab308;--cyan:#22d3ee;--green:#10b981}
+[data-theme="emerald"]{--bg:#030d0a;--surface:#081a14;--surface2:#0f2820;--border:#183d32;--text:#ecfdf5;--muted:#94b8ac;--gold:#f59e0b;--cyan:#2dd4bf;--green:#10b981}
+[data-theme="obsidian"]{--bg:#040406;--surface:#0e0f14;--surface2:#171922;--border:#252836;--text:#f8fafc;--muted:#9ca3af;--gold:#facc15;--cyan:#38bdf8;--green:#22c55e}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+#tvApp{height:100vh;display:flex;flex-direction:column;padding:clamp(10px,1.5vw,20px);gap:clamp(10px,1.4vw,18px)}
+
+/* Header */
+.tv-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:16px}
+.tv-brand{display:flex;align-items:center;gap:12px}
+.tv-mark{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#fde047,#ca8a04);color:#090d16;font-weight:900;font-size:22px;display:grid;place-items:center;box-shadow:0 6px 18px rgba(234,179,8,.35)}
+.tv-brand b{display:block;font-size:clamp(16px,1.5vw,22px);letter-spacing:.05em}
+.tv-brand small{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--cyan);text-transform:uppercase}
+.tv-meta{display:flex;align-items:center;gap:12px}
+.tv-pill{background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.45);color:#67e8f9;font-size:clamp(12px,1.1vw,15px);font-weight:800;padding:6px 14px;border-radius:999px;letter-spacing:.05em}
+.tv-prize-chip{display:flex;align-items:center;gap:10px;background:rgba(234,179,8,.12);border:1px solid rgba(234,179,8,.45);padding:6px 14px;border-radius:12px}
+.tv-prize-chip small{font-size:10px;font-weight:800;letter-spacing:.08em;color:#fde047}
+.tv-prize-chip b{font-size:clamp(15px,1.4vw,20px);color:var(--gold)}
+.tv-fs-btn{background:var(--surface2);border:1px solid var(--border);color:var(--muted);padding:7px 12px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s}
+.tv-fs-btn:hover{color:#fff;border-color:var(--cyan)}
+
+.tv-main{flex:1;min-height:0;position:relative}
+.tv-view{display:none;height:100%}.tv-view.is-on{display:block;animation:tvFadeIn .35s ease}
+@keyframes tvFadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* HALL LOBBY VIEW */
+.tv-hall-grid{display:grid;grid-template-columns:minmax(340px,1fr) 1.25fr;gap:clamp(12px,1.6vw,22px);height:100%}
+@media(max-width:960px){.tv-hall-grid{grid-template-columns:1fr;overflow:auto}}
+.tv-hero-card,.tv-cards-panel{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:clamp(16px,2vw,26px);display:flex;flex-direction:column}
+.tv-kicker{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.tv-hero-prize{font-size:clamp(36px,4.2vw,64px);font-weight:900;color:var(--gold);line-height:1.1;margin:8px 0 18px;text-shadow:0 0 30px rgba(234,179,8,.28)}
+.tv-hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px;background:var(--bg);border:1px solid var(--border);border-radius:14px;margin-bottom:18px}
+.tv-hero-stats span{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+.tv-hero-stats b{font-size:clamp(16px,1.6vw,24px);color:#fff}
+.tv-pat-section{flex:1;min-height:0;overflow:auto}
+.tv-pat-list{display:flex;flex-wrap:wrap;gap:8px}
+.tv-pat-chip{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border-radius:11px;background:rgba(234,179,8,.1);border:1px solid rgba(234,179,8,.5);color:#fef08a;font-size:clamp(13px,1.1vw,15px);font-weight:700}
+.tv-mini-grid{display:grid;grid-template-columns:repeat(5,4px);gap:2px}
+.tv-mini-grid i{display:block;width:4px;height:4px;border-radius:1px;background:#334155}
+.tv-mini-grid i.on{background:var(--gold)}
+.tv-waiting-banner{margin-top:14px;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.3);color:#cffafe;font-weight:700;font-size:14px}
+.tv-pulse-dot{width:10px;height:10px;border-radius:99px;background:var(--cyan);animation:tvDotPulse 1.6s infinite}
+@keyframes tvDotPulse{0%,100%{transform:scale(.9);opacity:.55;box-shadow:0 0 0 0 rgba(34,211,238,.6)}50%{transform:scale(1.15);opacity:1;box-shadow:0 0 0 8px rgba(34,211,238,0)}}
+
+.tv-cards-head{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:800;letter-spacing:.06em;margin-bottom:12px}
+.tv-card-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;flex:1;align-content:stretch}
+.tv-cbtn{display:grid;place-items:center;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:#475569;font-weight:800;font-size:clamp(12px,1.1vw,16px);transition:all .25s ease}
+.tv-cbtn.is-sold{background:linear-gradient(180deg,rgba(234,179,8,.28),rgba(234,179,8,.12));border-color:var(--gold);color:#fef08a;box-shadow:0 0 12px rgba(234,179,8,.18);transform:scale(1.02)}
+.tv-card-grid.is-shuffling .tv-cbtn{animation:tvCardShake .16s infinite alternate ease-in-out}
+.tv-card-grid.is-shuffling .tv-cbtn:nth-child(3n){animation-delay:-.06s}
+.tv-card-grid.is-shuffling .tv-cbtn:nth-child(4n){animation-delay:-.12s}
+.tv-cbtn.is-shuf{background:rgba(34,211,238,.42)!important;border-color:var(--cyan)!important;color:#fff!important;transform:scale(1.15) rotate(5deg)!important;box-shadow:0 0 18px rgba(34,211,238,.7)}
+@keyframes tvCardShake{0%{transform:translate(-4px,2px) rotate(-7deg) scale(.95)}50%{transform:translate(3px,-3px) rotate(5deg) scale(1.05)}100%{transform:translate(4px,3px) rotate(7deg) scale(.97)}}
+
+/* LIVE GAME VIEW */
+.tv-arena{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(12px,1.6vw,22px);height:100%}
+@media(max-width:960px){.tv-arena{grid-template-columns:1fr}}
+.tv-stage{background:#000000;border:1px solid #1e293b;border-radius:22px;padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.tv-stage-top{display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:2}
+.tv-stage-stats{display:flex;gap:clamp(14px,2vw,28px)}
+.tv-stage-stats span{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;color:#94a3b8;text-align:right}
+.tv-stage-stats b{font-size:clamp(18px,1.8vw,26px);color:#fff}
+
+.tv-ball-zone{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:0}
+.tv-halo{position:absolute;width:clamp(220px,24vw,340px);height:clamp(220px,24vw,340px);border-radius:999px;opacity:0;pointer-events:none}
+.tv-halo.pop{animation:tvHaloPulse 650ms cubic-bezier(.16,1,.3,1) forwards}
+.tv-ring{position:absolute;width:clamp(200px,22vw,310px);height:clamp(200px,22vw,310px);border-radius:999px;border:2px solid rgba(255,255,255,.08);pointer-events:none}
+.tv-big-ball{width:clamp(190px,21vw,290px);height:clamp(190px,21vw,290px);border-radius:999px;display:grid;place-items:center;position:relative;box-shadow:inset -16px -22px 38px rgba(0,0,0,.65),inset 12px 12px 28px rgba(255,255,255,.35),0 26px 65px rgba(0,0,0,.95)}
+.tv-big-ball::before{content:"";position:absolute;top:11%;left:17%;width:35%;height:19%;border-radius:999px;background:radial-gradient(ellipse,rgba(255,255,255,.75),transparent 75%);transform:rotate(-22deg)}
+.tv-big-ball.pop{animation:tvBallDrop 380ms cubic-bezier(.16,1,.3,1) both}
+.tv-medallion{width:58%;height:58%;border-radius:999px;background:#fff;color:#090d16;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 3px 8px rgba(0,0,0,.25)}
+.tv-ltr{font-size:clamp(24px,2.4vw,34px);font-weight:900;line-height:1}
+.tv-digits{font-size:clamp(54px,5.8vw,86px);font-weight:900;line-height:1;letter-spacing:-.03em}
+
+.ball-B{background:radial-gradient(circle at 32% 28%,#60a5fa,#2563eb 54%,#1e3a8a)}
+.ball-I{background:radial-gradient(circle at 32% 28%,#f87171,#dc2626 54%,#7f1d1d)}
+.ball-N{background:radial-gradient(circle at 32% 28%,#fef08a,#eab308 54%,#854d0e)}
+.ball-G{background:radial-gradient(circle at 32% 28%,#4ade80,#16a34a 54%,#14532d)}
+.ball-O{background:radial-gradient(circle at 32% 28%,#fb923c,#ea580c 54%,#7c2d12)}
+.ball-idle{background:radial-gradient(circle at 32% 28%,#334155,#1e293b 55%,#090d16)}
+
+@keyframes tvBallDrop{0%{opacity:0;transform:scale(.25) translateY(-54px) rotate(-18deg)}60%{opacity:1;transform:scale(1.1) translateY(6px) rotate(4deg)}80%{transform:scale(.97) translateY(-2px)}100%{opacity:1;transform:scale(1)}}
+@keyframes tvHaloPulse{0%{opacity:.95;transform:scale(.5)}100%{opacity:0;transform:scale(1.75)}}
+
+.tv-recent-wrap{background:#06070a;border:1px solid #18181b;border-radius:16px;padding:10px 14px;z-index:2}
+.tv-recent-label{font-size:10px;font-weight:800;letter-spacing:.12em;color:#64748b;margin-bottom:8px;text-align:center}
+.tv-recent{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;flex-wrap:wrap}
+.tv-mini-ball{width:46px;height:46px;border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:13px;line-height:1;color:#fff;box-shadow:inset -4px -5px 10px rgba(0,0,0,.5);animation:tvRecentIn .28s ease both}
+.tv-mini-ball.is-newest{transform:scale(1.12);box-shadow:0 0 0 2px rgba(255,255,255,.65),inset -4px -5px 10px rgba(0,0,0,.5)}
+@keyframes tvRecentIn{from{opacity:0;transform:translateX(-14px) scale(.75)}to{opacity:1;transform:none}}
+
+/* 75-Number Board */
+.tv-board-wrap{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:clamp(14px,1.6vw,20px);display:flex;flex-direction:column}
+.tv-board-75{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;height:100%}
+.tv-b-col{display:flex;flex-direction:column;gap:6px}
+.tv-b-hdr{text-align:center;font-weight:900;padding:8px 0;border-radius:10px;font-size:clamp(15px,1.5vw,20px);color:#fff;letter-spacing:.06em}
+.tv-b-cells{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.tv-b-cell{display:grid;place-items:center;border-radius:8px;font-size:clamp(13px,1.3vw,18px);font-weight:800;background:var(--bg);color:#334155;border:1px solid transparent;transition:all .22s ease}
+.tv-b-cell.is-on{background:rgba(234,179,8,.18);border-color:rgba(234,179,8,.65);color:#fef08a}
+.tv-b-cell.is-last{background:var(--gold);color:#090d16;font-weight:900;box-shadow:0 0 18px rgba(234,179,8,.65);animation:tvLastPulse 1.5s infinite}
+@keyframes tvLastPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+
+/* Winner Celebration Overlay */
+.tv-verdict{position:absolute;inset:0;background:radial-gradient(circle at center,rgba(15,23,42,.95),rgba(0,0,0,.97));display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;z-index:20;text-align:center;overflow:hidden}
+.tv-verdict.is-open{display:flex;animation:tvFadeIn .35s ease}
+.tv-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tv-conf-piece{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;opacity:.9;animation:tvConfetti 3.2s linear infinite}
+@keyframes tvConfetti{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(540deg);opacity:0}}
+.tv-win-badge{color:var(--gold);font-size:clamp(22px,2.4vw,34px);font-weight:900;letter-spacing:.1em;text-shadow:0 0 24px rgba(234,179,8,.55)}
+.tv-win-title{font-size:clamp(26px,3vw,42px);font-weight:900;color:#fff;margin-top:4px}
+.tv-win-sub{font-size:clamp(14px,1.3vw,18px);color:#cbd5e1;margin-top:6px;max-width:540px}
+.tv-win-card{display:grid;grid-template-columns:repeat(5,clamp(42px,4.5vw,58px));gap:6px;margin-top:18px;z-index:2}
+.tv-v-cell{height:clamp(38px,4vw,52px);border-radius:9px;display:grid;place-items:center;font-weight:900;font-size:clamp(14px,1.4vw,18px);background:#111827;border:1px solid #1f2937;color:#64748b}
+.tv-v-cell.daub{background:#1e293b;color:#f8fafc;border-color:#334155}
+.tv-v-cell.win{background:var(--gold);color:#090d16;border-color:#fef08a;box-shadow:0 0 14px rgba(234,179,8,.5)}
+
+/* OPTIONAL TV UI STYLE: LUXURY CASINO */
+[data-ui="luxury"] body{background:radial-gradient(ellipse at 50% -10%,rgba(234,179,8,.16),transparent 55%),#04060e}
+[data-ui="luxury"] .tv-head,[data-ui="luxury"] .tv-hero-card,[data-ui="luxury"] .tv-cards-panel,[data-ui="luxury"] .tv-board-wrap{background:rgba(12,19,36,.8);backdrop-filter:blur(12px);border:1px solid rgba(234,179,8,.28);box-shadow:0 16px 42px rgba(0,0,0,.5)}
+[data-ui="luxury"] .tv-stage{background:radial-gradient(circle at 50% 45%,rgba(234,179,8,.14),#000000 62%);border:1px solid rgba(234,179,8,.38)}
+[data-ui="luxury"] .tv-ring{border:1px dashed rgba(234,179,8,.42);animation:tvSpin 26s linear infinite}
+
+/* OPTIONAL TV UI STYLE: NEON ARENA */
+[data-ui="neon"] body{background:radial-gradient(circle at 20% 15%,rgba(34,211,238,.14),transparent 45%),#03050b}
+[data-ui="neon"] .tv-head,[data-ui="neon"] .tv-hero-card,[data-ui="neon"] .tv-cards-panel,[data-ui="neon"] .tv-board-wrap{background:rgba(8,12,24,.88);border:1px solid rgba(34,211,238,.3);box-shadow:0 0 28px rgba(34,211,238,.08)}
+[data-ui="neon"] .tv-cbtn.is-sold{background:rgba(34,211,238,.2);border-color:var(--cyan);color:#cffafe;box-shadow:0 0 14px rgba(34,211,238,.28)}
+[data-ui="neon"] .tv-stage{background:radial-gradient(circle at 50% 45%,rgba(34,211,238,.16),#000000 64%);border:1px solid rgba(34,211,238,.48);box-shadow:0 0 42px rgba(34,211,238,.14)}
+[data-ui="neon"] .tv-ring{border:2px solid rgba(34,211,238,.32);box-shadow:0 0 30px rgba(34,211,238,.2)}
+[data-ui="neon"] .tv-b-cell.is-on{background:rgba(34,211,238,.16);border-color:rgba(34,211,238,.55);color:#cffafe}
+[data-ui="neon"] .tv-b-cell.is-last{background:var(--cyan);color:#03050b;box-shadow:0 0 20px rgba(34,211,238,.8)}
+@keyframes tvSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* JACKPOT TV BANNER & WINNER */
+.tv-jp-banner{display:none;align-items:center;justify-content:space-between;gap:14px;margin-top:12px;padding:12px 18px;border-radius:14px;background:linear-gradient(135deg,rgba(190,18,60,.45),rgba(234,179,8,.25));border:2px solid #f43f5e;box-shadow:0 0 32px rgba(244,63,94,.38);z-index:2}
+.tv-jp-banner.is-on{display:flex;animation:tvJpPulse 1.8s infinite}
+.tv-jp-left{display:flex;align-items:center;gap:12px}
+.tv-jp-title{font-size:clamp(15px,1.5vw,22px);font-weight:900;letter-spacing:.08em;color:#fde047}
+.tv-jp-sub{font-size:clamp(12px,1.1vw,15px);font-weight:700;color:#fecdd3}
+.tv-jp-win{background:linear-gradient(135deg,#be123c,#eab308);color:#fff;font-size:clamp(15px,1.5vw,22px);font-weight:900;letter-spacing:.08em;padding:8px 20px;border-radius:999px;margin-bottom:10px;box-shadow:0 0 28px rgba(244,63,94,.65);z-index:2}
+@keyframes tvJpPulse{0%,100%{box-shadow:0 0 22px rgba(244,63,94,.35)}50%{box-shadow:0 0 40px rgba(234,179,8,.6)}}
+
+/* SYNCED TV BOARD LAYOUTS & SIZES FOR DISTANCE VISIBILITY */
+[data-board-layout="wide-rows"] .tv-arena{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+[data-board-layout="wide-rows"] .tv-stage{flex-direction:row;align-items:center;gap:18px;padding:12px 18px}
+[data-board-layout="wide-rows"] .tv-stage-top{flex-direction:column;align-items:flex-start}
+[data-board-layout="wide-rows"] .tv-ball-zone{flex:0 0 auto}
+[data-board-layout="wide-rows"] .tv-big-ball{width:128px;height:128px}
+[data-board-layout="wide-rows"] .tv-digits{font-size:40px}
+[data-board-layout="wide-rows"] .tv-halo,[data-board-layout="wide-rows"] .tv-ring{width:144px;height:144px}
+[data-board-layout="wide-rows"] .tv-recent-wrap{flex:1;overflow:hidden}
+[data-board-layout="wide-rows"] .tv-board-75{grid-template-columns:1fr;gap:8px}
+[data-board-layout="wide-rows"] .tv-b-col{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:stretch}
+[data-board-layout="wide-rows"] .tv-b-hdr{display:grid;place-items:center;font-size:clamp(18px,2vw,26px);border-radius:12px}
+[data-board-layout="wide-rows"] .tv-b-cells{grid-template-columns:repeat(15,1fr);gap:6px}
+
+[data-board-layout="cinema"] .tv-arena{grid-template-columns:1.35fr 0.9fr}
+[data-board-layout="cinema"] .tv-big-ball{width:clamp(220px,24vw,320px);height:clamp(220px,24vw,320px)}
+
+[data-board-layout="jumbo"] .tv-b-cell{border:1px solid #1e293b;font-weight:900}
+[data-board-layout="jumbo"] .tv-b-cell.is-last{transform:scale(1.08);box-shadow:0 0 24px rgba(234,179,8,.9)}
+
+[data-board-size="large"] .tv-b-cell{font-size:clamp(16px,1.7vw,24px);font-weight:900}
+[data-board-size="jumbo"] .tv-b-cell{font-size:clamp(20px,2.2vw,32px);font-weight:900}
